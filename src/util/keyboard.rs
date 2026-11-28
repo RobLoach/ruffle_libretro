@@ -141,17 +141,17 @@ fn logical_key(keycode: retro_key, shift: bool, caps: bool) -> LogicalKey {
     use LogicalKey::{Character as C, Named as N};
 
     let code = keycode.0;
-    if let Some(c) = char::from_u32(code).filter(char::is_ascii_lowercase) {
+    if let Some(c) = char::from_u32(code as u32).filter(char::is_ascii_lowercase) {
         return C(if shift != caps { c.to_ascii_uppercase() } else { c });
     }
-    if let Some(c) = char::from_u32(code).filter(|c| c.is_ascii_graphic() || *c == ' ') {
+    if let Some(c) = char::from_u32(code as u32).filter(|c| c.is_ascii_graphic() || *c == ' ') {
         return C(if shift { us_shifted(c) } else { c });
     }
     if (k::RETROK_KP0.0..=k::RETROK_KP9.0).contains(&code) {
         return C(char::from(b'0' + (code - k::RETROK_KP0.0) as u8));
     }
     if (k::RETROK_F1.0..=k::RETROK_F15.0).contains(&code) {
-        return N(function_key(code - k::RETROK_F1.0));
+        return N(function_key((code - k::RETROK_F1.0) as u32));
     }
 
     match keycode {
